@@ -41,4 +41,15 @@ entries:
     urls:
     - https://github.com/NazarSenchuk/helm-charts/releases/download/db-chart-0.1.0/db-chart-0.1.0.tgz
     version: 0.1.0
-generated: "2026-06-16T13:24:06.940823835Z"
+  ml-project:
+  - apiVersion: v2
+    appVersion: 1.0.0
+    created: "2026-12-03T11:14:46.341130098Z"
+    description: A Helm chart for Kubernetes ML Project
+    digest: dc6c1f02bca6cac8b64efbaf321ccb72103fa673dc241d805465e7a53631067b
+    name: ml-project
+    type: application
+    urls:
+    - https://github.com/NazarSenchuk/helm-charts/releases/download/ml-project-1.0.0/ml-project-1.0.0.tgz
+    version: 1.0.0
+generated: "2026-12-03T11:14:46.341141911Z"
