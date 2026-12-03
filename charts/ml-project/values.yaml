@@ -1,20 +1,25 @@
 name: 
-dockerPullSecret: image-pull-secret
 
 pipeline:
   entrypoint: 
 training:
-    # Additional  environment variables and overrides for the MLflow defaults.
+    # Existing registry Secret in the training namespace. Empty for public images.
+    imagePullSecret: ""
+    # Additional environment variables and overrides for the MLflow defaults.
     env: {}
     resources:
-        cpu: "2"
-        memory: 4Gi
+        requests:
+            cpu: 100m
+            memory: 128Mi
+        limits:
+            cpu: "2"
+            memory: 4Gi
+        # Total NVIDIA GPUs available for explicitly requesting tasks in this namespace.
         gpu: 0
 
 serving:
     enabled: true
     runtime: mlserver
-    serviceAccountName: s3-model-reader
     framework: sklearn
     model:
       version: null

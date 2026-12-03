@@ -1,0 +1,26 @@
+{{- $resources := .Values.training.resources -}}
+{{- if not (regexMatch "^(0|[1-9][0-9]*)$" (toString $resources.gpu)) -}}
+{{- fail "training.resources.gpu must be a non-negative integer" -}}
+{{- end -}}
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: training-resources
+spec:
+  limits:
+    - type: Container
+      defaultRequest:
+        cpu: {{ $resources.requests.cpu | quote }}
+        memory: {{ $resources.requests.memory | quote }}
+      default:
+        {{- /* Honor projects using the original flat CPU and memory settings. */}}
+        cpu: {{ dig "cpu" $resources.limits.cpu $resources | quote }}
+        memory: {{ dig "memory" $resources.limits.memory $resources | quote }}
+---
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: training-gpus
+spec:
+  hard:
+    requests.nvidia.com/gpu: {{ $resources.gpu | quote }}

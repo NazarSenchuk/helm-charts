@@ -14,7 +14,7 @@ spec:
         resources: ["pods"]
   variables:
     - name: source
-      expression: 'Object.spec.containers.envFrom{configMapRef: Object.spec.containers.envFrom.configMapRef{name: "training-env"}}'
+      expression: '{"configMapRef": {"name": "training-env"}}'
   mutations:
     - patchType: JSONPatch
       jsonPatch:

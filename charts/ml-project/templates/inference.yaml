@@ -11,15 +11,12 @@ apiVersion: serving.kserve.io/v1beta1
 kind: InferenceService
 metadata:
   name: {{ $project | quote }}
+  namespace: kserve
 spec:
   predictor:
-    serviceAccountName: {{ $serving.serviceAccountName | quote }}
+    serviceAccountName: default-kserve-account
     minReplicas: {{ $serving.replicas.min }}
     maxReplicas: {{ $serving.replicas.max }}
-    {{- with .Values.dockerPullSecret }}
-    imagePullSecrets:
-      - name: {{ . | quote }}
-    {{- end }}
     model:
       modelFormat:
         name: {{ $serving.framework | quote }}
